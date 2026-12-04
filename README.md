@@ -86,34 +86,7 @@ The original dataset authors are acknowledged as data contributors and should no
 
 
 
-## Dataset Attribution
 
-Butterfly uses the `Case1_Gradient` dataset from the following
-publicly available research dataset:
-
-**Ree, K., Hwang, J. H., & Song, M. (2026).**
-*Volumetric PIV velocity fields for estimating the turbulent
-kinetic energy dissipation rate in a cylinder wake.*
-Mendeley Data, Version 1.
-
-https://doi.org/10.17632/hvrnky8jcy.1
-
-The dataset contains experimental three-component volumetric
-Particle Image Velocimetry (PIV) measurements of a cylinder wake.
-Butterfly uses the `Case1_Gradient` configuration, consisting of
-15 × 15 × 15 spatial velocity fields.
-
-The dataset is distributed under the
-[Creative Commons Attribution 4.0 International (CC BY 4.0)]
-(https://creativecommons.org/licenses/by/4.0/) license.
-
-The dataset itself is not redistributed in this repository.
-All reconstruction models, preprocessing, experiments and
-analyses in Butterfly are independently implemented.
-
-Dataset attribution is provided to acknowledge the original
-data contributors. The authors of the dataset should not be
-interpreted as authors or endorsers of Butterfly.
 
 
 ## 3. Experimental Velocity Field
