@@ -1,0 +1,93 @@
+{
+    "method": "Regularized Gappy POD",
+    "dataset": "Case1_Gradient",
+    "split": "validation",
+    "configuration": {
+        "n_snapshots": 24000,
+        "training_snapshots": 16772,
+        "validation_snapshots": 3594,
+        "test_snapshots": 3594,
+        "gap_snapshots": 20,
+        "n_modes": 100,
+        "n_sensors": 50,
+        "regularization": 0.01,
+        "randomized_svd": {
+            "oversamples": 20,
+            "power_iterations": 2,
+            "random_state": 42
+        },
+        "sensor_seed": 42,
+        "sensor_indices": [
+            1221,
+            2028,
+            2554,
+            3013,
+            1582,
+            3264,
+            552,
+            78,
+            77,
+            175,
+            713,
+            352,
+            1807,
+            2417,
+            1798,
+            825,
+            3247,
+            3260,
+            476,
+            769,
+            1597,
+            1761,
+            835,
+            743,
+            2395,
+            1816,
+            1268,
+            803,
+            3090,
+            2025,
+            1045,
+            1678,
+            332,
+            8,
+            2152,
+            1750,
+            2920,
+            2292,
+            996,
+            419,
+            2979,
+            1144,
+            2550,
+            3109,
+            1053,
+            2173,
+            2309,
+            1935,
+            481,
+            2446
+        ]
+    },
+    "metrics": {
+        "overall": {
+            "mse": 0.04411913454532623,
+            "rmse": 0.21004554629325867,
+            "mae": 0.07041957229375839,
+            "relative_error": 79.72037506103516
+        },
+        "unobserved": {
+            "mse": 0.044701434671878815,
+            "rmse": 0.21142713725566864,
+            "mae": 0.07089795172214508,
+            "relative_error": 80.54658508300781
+        },
+        "mean_baseline": {
+            "mse": 0.0521506629884243,
+            "rmse": 0.2283651977777481,
+            "mae": 0.07454662770032883,
+            "relative_error": 86.68824768066406
+        }
+    }
+}

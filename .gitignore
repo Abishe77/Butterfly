@@ -1,0 +1,47 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+.vscode/
+.idea/
+
+*.ipynb_checkpoints/
+
+.DS_Store
+Thumbs.db
+
+*.tmp
+*.log
+
+*.fif
+*.fif.gz
+*.edf
+*.bdf
+*.set
+*.fdt
+
+*.zip
+*.tar
+*.tar.gz
+
+dataset/
+artifacts/
+# Model checkpoints and weights
+*.pt
+*.pth
+*.ckpt
+*.keras
+*.h5
+*.onnx
+
+# Generated model and experiment outputs
+*.pkl
+*.pickle
+
+# Temporary training outputs
+*.log

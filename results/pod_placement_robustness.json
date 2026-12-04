@@ -1,0 +1,342 @@
+{
+    "method": "Regularized Gappy POD",
+    "dataset": "Case1_Gradient",
+    "split": "validation",
+    "configuration": {
+        "n_snapshots": 24000,
+        "training_snapshots": 16772,
+        "validation_snapshots": 3594,
+        "test_snapshots": 3594,
+        "gap_snapshots": 20,
+        "regularization": 0.01,
+        "placement_seeds": [
+            42,
+            123,
+            2026,
+            7,
+            99
+        ]
+    },
+    "individual_results": [
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "seed": 42,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.035175174474716187,
+                "rmse": 0.18755045533180237,
+                "mae": 0.06595389544963837,
+                "relative_error": 71.19561004638672
+            },
+            "unobserved": {
+                "mse": 0.0360596738755703,
+                "rmse": 0.18989384174346924,
+                "mae": 0.06672952324151993,
+                "relative_error": 72.3644790649414
+            }
+        },
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "seed": 123,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.03863172605633736,
+                "rmse": 0.19654954969882965,
+                "mae": 0.06878505647182465,
+                "relative_error": 74.6019515991211
+            },
+            "unobserved": {
+                "mse": 0.039665911346673965,
+                "rmse": 0.199163019657135,
+                "mae": 0.06977400183677673,
+                "relative_error": 75.98428344726562
+            }
+        },
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "seed": 2026,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.040316108614206314,
+                "rmse": 0.2007887214422226,
+                "mae": 0.06805891543626785,
+                "relative_error": 76.21356201171875
+            },
+            "unobserved": {
+                "mse": 0.04135136306285858,
+                "rmse": 0.20335035026073456,
+                "mae": 0.06885868310928345,
+                "relative_error": 76.95275115966797
+            }
+        },
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "seed": 7,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.044829051941633224,
+                "rmse": 0.21172872185707092,
+                "mae": 0.07073194533586502,
+                "relative_error": 80.3739242553711
+            },
+            "unobserved": {
+                "mse": 0.04607473313808441,
+                "rmse": 0.2146502584218979,
+                "mae": 0.07188399881124496,
+                "relative_error": 81.0416488647461
+            }
+        },
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "seed": 99,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.03874274715781212,
+                "rmse": 0.19683177769184113,
+                "mae": 0.06694960594177246,
+                "relative_error": 74.71574401855469
+            },
+            "unobserved": {
+                "mse": 0.03979341313242912,
+                "rmse": 0.19948285818099976,
+                "mae": 0.06791102141141891,
+                "relative_error": 75.39317321777344
+            }
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "seed": 42,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.030002566054463387,
+                "rmse": 0.17321248352527618,
+                "mae": 0.06119160354137421,
+                "relative_error": 65.76709747314453
+            },
+            "unobserved": {
+                "mse": 0.03162683546543121,
+                "rmse": 0.17783935368061066,
+                "mae": 0.06283065676689148,
+                "relative_error": 67.34940338134766
+            }
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "seed": 123,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.029239779338240623,
+                "rmse": 0.17099642753601074,
+                "mae": 0.060732800513505936,
+                "relative_error": 64.92605590820312
+            },
+            "unobserved": {
+                "mse": 0.030857283622026443,
+                "rmse": 0.17566241323947906,
+                "mae": 0.06248711422085762,
+                "relative_error": 66.99531555175781
+            }
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "seed": 2026,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.030833590775728226,
+                "rmse": 0.17559495568275452,
+                "mae": 0.06065157800912857,
+                "relative_error": 66.67034149169922
+            },
+            "unobserved": {
+                "mse": 0.03255541995167732,
+                "rmse": 0.18043120205402374,
+                "mae": 0.062392327934503555,
+                "relative_error": 68.28117370605469
+            }
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "seed": 7,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.03823196142911911,
+                "rmse": 0.19552995264530182,
+                "mae": 0.06419042497873306,
+                "relative_error": 74.2216796875
+            },
+            "unobserved": {
+                "mse": 0.040460508316755295,
+                "rmse": 0.20114797353744507,
+                "mae": 0.06640281528234482,
+                "relative_error": 75.33816528320312
+            }
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "seed": 99,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.02679130807518959,
+                "rmse": 0.16368050873279572,
+                "mae": 0.058933477848768234,
+                "relative_error": 62.14278793334961
+            },
+            "unobserved": {
+                "mse": 0.028213264420628548,
+                "rmse": 0.1679680496454239,
+                "mae": 0.06040061637759209,
+                "relative_error": 63.691200256347656
+            }
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "seed": 42,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.011498348787426949,
+                "rmse": 0.10723035037517548,
+                "mae": 0.04566454887390137,
+                "relative_error": 40.72129821777344
+            },
+            "unobserved": {
+                "mse": 0.012858709320425987,
+                "rmse": 0.11339624971151352,
+                "mae": 0.04770604148507118,
+                "relative_error": 42.60830307006836
+            }
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "seed": 123,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.01208164356648922,
+                "rmse": 0.10991653054952621,
+                "mae": 0.046194590628147125,
+                "relative_error": 41.74016571044922
+            },
+            "unobserved": {
+                "mse": 0.013645254075527191,
+                "rmse": 0.11681289970874786,
+                "mae": 0.04874885827302933,
+                "relative_error": 44.350563049316406
+            }
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "seed": 2026,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.011945142410695553,
+                "rmse": 0.10929383337497711,
+                "mae": 0.045246660709381104,
+                "relative_error": 41.50477600097656
+            },
+            "unobserved": {
+                "mse": 0.013474562205374241,
+                "rmse": 0.11607997864484787,
+                "mae": 0.047565724700689316,
+                "relative_error": 44.31317138671875
+            }
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "seed": 7,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.012861997820436954,
+                "rmse": 0.11341074854135513,
+                "mae": 0.04664676636457443,
+                "relative_error": 43.07004165649414
+            },
+            "unobserved": {
+                "mse": 0.014556394889950752,
+                "rmse": 0.12064988911151886,
+                "mae": 0.04931998252868652,
+                "relative_error": 45.053592681884766
+            }
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "seed": 99,
+            "regularization": 0.01,
+            "overall": {
+                "mse": 0.011000152677297592,
+                "rmse": 0.10488161444664001,
+                "mae": 0.04441186413168907,
+                "relative_error": 39.82060623168945
+            },
+            "unobserved": {
+                "mse": 0.012289952486753464,
+                "rmse": 0.11086005717515945,
+                "mae": 0.04628065228462219,
+                "relative_error": 41.53227996826172
+            }
+        }
+    ],
+    "summary": [
+        {
+            "n_modes": 100,
+            "n_sensors": 100,
+            "n_placements": 5,
+            "mean_unobserved_rmse": 0.20130806565284728,
+            "std_unobserved_rmse": 0.008005025251659689,
+            "mean_unobserved_mae": 0.0690314456820488,
+            "mean_unobserved_relative_error": 76.3472671508789,
+            "individual_rmse": [
+                0.18989384174346924,
+                0.199163019657135,
+                0.20335035026073456,
+                0.2146502584218979,
+                0.19948285818099976
+            ]
+        },
+        {
+            "n_modes": 150,
+            "n_sensors": 200,
+            "n_placements": 5,
+            "mean_unobserved_rmse": 0.1806097984313965,
+            "std_unobserved_rmse": 0.011079840522992419,
+            "mean_unobserved_mae": 0.06290270611643792,
+            "mean_unobserved_relative_error": 68.33105163574218,
+            "individual_rmse": [
+                0.17783935368061066,
+                0.17566241323947906,
+                0.18043120205402374,
+                0.20114797353744507,
+                0.1679680496454239
+            ]
+        },
+        {
+            "n_modes": 200,
+            "n_sensors": 500,
+            "n_placements": 5,
+            "mean_unobserved_rmse": 0.11555981487035752,
+            "std_unobserved_rmse": 0.00330207160234805,
+            "mean_unobserved_mae": 0.04792425185441971,
+            "mean_unobserved_relative_error": 43.57158203125,
+            "individual_rmse": [
+                0.11339624971151352,
+                0.11681289970874786,
+                0.11607997864484787,
+                0.12064988911151886,
+                0.11086005717515945
+            ]
+        }
+    ]
+}
