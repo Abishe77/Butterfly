@@ -45,3 +45,6 @@ artifacts/
 
 # Temporary training outputs
 *.log
+
+# Large per-snapshot evaluation output
+results/neural/per_snapshot_metrics.json
