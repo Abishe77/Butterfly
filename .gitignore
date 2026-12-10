@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 venv/
 env/
+.env
 
 .vscode/
 .idea/
@@ -48,3 +49,7 @@ artifacts/
 
 # Large per-snapshot evaluation output
 results/neural/per_snapshot_metrics.json
+
+.butterfly/
+# Generated experiment results
+results/

@@ -46,7 +46,8 @@ class SparseFlowDataset(Dataset):
         velocity_std,
         n_sensors=100,
         training=True,
-        seed=42
+        seed=42,
+        sensor_indices = None
     ):
         """
         X shape: (10125, n_snapshots)
@@ -69,6 +70,22 @@ class SparseFlowDataset(Dataset):
         self.n_sensors = n_sensors
         self.training = training
         self.seed = seed
+        self.sensor_indices = sensor_indices
+
+        if self.sensor_indices is not None:
+            self.sensor_indices = np.asarray(
+                self.sensor_indices,
+                dtype= np.int64
+            )
+
+            if self.sensor_indices.shape != (self.n_sensors,):
+                raise ValueError("Incorrect number of sensor indices")
+
+            if np.any(self.sensor_indices < 0) or np.any(self.sensor_indices >= N_POINTS):
+                raise ValueError("Sensor indices are outside the grid")
+
+            if len(np.unique(self.sensor_indices)) != self.n_sensors:
+                raise ValueError("Sensor indices must be unique")
 
         self.velocity_mean = np.asarray(
             velocity_mean,
@@ -123,25 +140,36 @@ class SparseFlowDataset(Dataset):
             N_POINTS, 3
         )
 
-        # Randomize training sensor placement.
-        # Validation placement remains reproducible.
+        '''initially we placed sensors randomly for each
+        snapshot for training and evaluation but real world
+        sensors won't be teleported from place to place for each
+        frame , it will be fixed throughout the experiment
+        so this is what we implemented here , I mean I changed
+        that part of code alone , from random placements 
+        across snapshots to fixed placement throughout the
+        exp
 
-        if self.training:
+        '''
+
+        if self.sensor_indices is not None:
+            sensor_indices = self.sensor_indices
+
+        elif self.training:
             sensor_indices = np.random.choice(
                 N_POINTS,
-                size=self.n_sensors,
-                replace=False
-            )
+                size = self.n_sensors,
+                replace = False
+            ) 
         else:
-            rng = np.random.default_rng(
-                self.seed + int(index)
-            )
+            rng = np.random.default_rng(self.seed)
 
             sensor_indices = rng.choice(
                 N_POINTS,
-                size=self.n_sensors,
-                replace=False
-            )
+                size = self.n_sensors,
+                replace = False
+            )       
+
+        
 
         sensor_indices = np.asarray(
             sensor_indices,
