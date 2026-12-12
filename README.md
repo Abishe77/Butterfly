@@ -1,30 +1,31 @@
 # Butterfly
+
 ### Sparse-Sensor Reconstruction of Experimental 3D Fluid Velocity Fields
 
-Butterfly is an independent **Scientific Machine Learning** project investigating how complete three-dimensional experimental fluid velocity fields can be reconstructed from a limited number of spatial measurements.
+Butterfly is an independent Scientific Machine Learning project investigating the reconstruction of complete experimental fluid velocity fields from a limited number of spatial measurements.
 
-In experimental fluid mechanics, measurements are often available at only a finite number of locations. However, understanding the complete flow requires information about the velocity field throughout the spatial domain.
+In experimental fluid mechanics, measurements are often available only at a finite number of locations. However, understanding the flow requires information about the velocity field throughout the spatial domain.
 
-Butterfly approaches this as a scientific inverse problem: given a small number of spatial observations, how accurately can we recover the missing information?
+Butterfly approaches this as an inverse problem: given a sparse collection of spatial observations, how accurately can the missing information be reconstructed?
 
-The project investigates two complementary reconstruction approaches:
+The project compares two approaches:
 
 - **Classical reconstruction:** Proper Orthogonal Decomposition (POD) and regularized Gappy POD.
 - **Neural reconstruction:** A geometry-aware attention-based architecture with cross-attention decoding and three-dimensional convolutional refinement.
 
-Butterfly also includes a command-line interface (CLI) for dataset inspection, sensor configuration, user authentication, and experiment-related workflows, alongside a three-dimensional visualization application.
+The project also includes a command-line interface for dataset inspection, sensor configuration, user management, and experiment workflows, together with a three-dimensional visualization application.
 
-The broader objective is to investigate reliable data-driven reconstruction methods for experimentally measured physical fields.
+The broader objective is to investigate data-driven reconstruction methods for experimentally measured physical fields and understand how their performance changes with sensor availability, placement, and measurement uncertainty.
 
 ---
 
-## 1. The Scientific Problem
+## 1. Scientific Problem
 
 Consider an experiment in which the velocity of a fluid is measured at a limited number of spatial locations.
 
-Each measurement provides information about the fluid at one location, but many applications require an estimate of the velocity throughout the entire experimental volume.
+Each measurement provides information about the fluid at one location, but many scientific applications require an estimate of the velocity throughout the entire experimental volume.
 
-This creates a **sparse-measurement reconstruction problem**.
+This creates a sparse-measurement reconstruction problem.
 
 The three-dimensional velocity field is represented as:
 
@@ -37,7 +38,7 @@ w(x,y,z,t)
 \end{bmatrix}
 $$
 
-where $u$, $v$, and $w$ represent the three velocity components.
+where \(u\), \(v\), and \(w\) represent the three velocity components.
 
 Given measurements at a subset of spatial locations, Butterfly estimates the complete velocity field over the domain.
 
@@ -49,12 +50,10 @@ The project investigates:
 - Geometry-aware neural reconstruction.
 - Reconstruction accuracy at unobserved locations.
 - Sensitivity to sensor count and sensor placement.
-- Robustness under different measurement conditions.
+- Robustness under measurement noise.
 - Quantitative comparison between classical and neural approaches.
 
-An important distinction is made between **observed** and **unobserved** locations.
-
-Measurements are directly supplied at sensor locations. Therefore, reconstruction error over unobserved locations provides a more meaningful indication of how well a method recovers missing spatial information.
+An important distinction is made between observed and unobserved locations. Measurements are directly supplied at sensor locations, so reconstruction error over unobserved locations provides a more meaningful assessment of how well a method recovers missing spatial information.
 
 ---
 
@@ -68,6 +67,8 @@ Ree, K., Hwang, J. H., & Song, M. (2026). *Volumetric PIV velocity fields for es
 
 **DOI:** https://doi.org/10.17632/hvrnky8jcy.1
 
+**License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+
 The dataset contains three-component volumetric PIV measurements of a cylinder wake.
 
 ### Dataset Characteristics
@@ -79,21 +80,16 @@ The dataset contains three-component volumetric PIV measurements of a cylinder w
 | Spatial grid | 15 × 15 × 15 |
 | Velocity components | 3 (u, v, w) |
 | Features per snapshot | 10,125 |
-| Sampling frequency | 200 Hz |
-| Velocity scaling factor | 0.01 |
-| Neural training sensor count | 100 |
 
-Each snapshot contains three velocity components over a 15 × 15 × 15 spatial grid, resulting in 10,125 velocity values per snapshot.
+Each snapshot contains three velocity components over the spatial grid.
 
-The first 24,000 snapshots are currently used. The remaining 1,000 snapshots from the original dataset are not included in the current experimental pipeline.
+The original dataset is not redistributed in this repository. Users must obtain it from the original Mendeley Data record and comply with its license and attribution requirements.
 
 ### Temporal Data Partitioning
 
-The loaded snapshots are partitioned chronologically into training, validation, and test subsets.
+The loaded snapshots are partitioned chronologically into training, validation, and test subsets. A 20-snapshot gap is maintained between consecutive partitions to reduce temporal leakage.
 
-A 20-snapshot gap is maintained between consecutive partitions to reduce temporal leakage.
-
-| Partition | Number of snapshots |
+| Partition | Snapshots |
 |---|---:|
 | Training | 16,772 |
 | Validation | 3,594 |
@@ -101,22 +97,7 @@ A 20-snapshot gap is maintained between consecutive partitions to reduce tempora
 | Temporal gaps | 40 |
 | Total loaded snapshots | 24,000 |
 
-The test partition is held out from model training and validation. It represents a later chronological segment of the same `Case1_Gradient` experimental dataset.
-
-**Evaluation scope:** This is a temporally held-out evaluation within one experimental configuration. It does not establish generalization to an independent experimental case, a different flow condition, or a separate measurement campaign.
-
-### Dataset Attribution and License
-
-The original dataset is distributed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
-
-- **Authors:** K. Ree, J. H. Hwang, and M. Song
-- **Repository:** Mendeley Data, Version 1
-- **DOI:** https://doi.org/10.17632/hvrnky8jcy.1
-- **License:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
-
-The original experimental dataset is **not redistributed** in this repository. Users must obtain the data directly from the original Mendeley Data record and comply with its license and attribution requirements.
-
-The reconstruction models, preprocessing pipeline, neural architecture, experiments, and analyses in Butterfly are independently implemented. The dataset authors are acknowledged as providers of the experimental data and should not be interpreted as authors or endorsers of this project.
+The test partition represents a later chronological segment of the same experimental configuration. It is not an independent experimental dataset or a separate measurement campaign.
 
 ---
 
@@ -124,9 +105,9 @@ The reconstruction models, preprocessing pipeline, neural architecture, experime
 
 The project operates on volumetric experimental velocity measurements containing all three velocity components.
 
-The following visualization illustrates the experimental velocity field used in the reconstruction experiments.
+These measurements form the reference data used to evaluate sparse-sensor reconstruction methods. The complete experimental field serves as the ground truth against which reconstructed values are compared.
 
-![Experimental velocity field](results/butterfly_exp_v_field.png)
+The reconstruction task is to estimate the full spatial field using only a subset of its available measurements.
 
 ---
 
@@ -147,6 +128,14 @@ A randomized POD basis is constructed using the training partition only. This pr
 Gappy POD reconstructs the complete field using measurements available at a limited number of sensor locations.
 
 The sparse observations are used to estimate the coefficients of the retained POD modes through a regularized least-squares formulation.
+
+The reconstruction can be expressed as:
+
+$$
+\hat{\mathbf{u}} = \mathbf{\Phi}\hat{\mathbf{a}}
+$$
+
+where \(\mathbf{\Phi}\) represents the retained POD basis and \(\hat{\mathbf{a}}\) represents the estimated modal coefficients.
 
 Ridge regularization improves numerical stability when estimating modal coefficients from incomplete measurements.
 
@@ -176,7 +165,7 @@ One completed POD validation experiment used:
 | Mean unobserved-field RMSE | 0.115560 |
 | Standard deviation | 0.003302 |
 
-These results describe the POD validation experiment. They are not directly comparable with the 100-sensor neural test results presented later.
+These values describe the POD validation experiment and should not be confused with the multi-budget comparisons presented later.
 
 ---
 
@@ -221,7 +210,7 @@ This provides a mechanism for relating sparse measurements to locations where th
 
 The decoder representations are further processed through a three-dimensional convolutional refinement network.
 
-This stage produces a spatially structured reconstruction of all three velocity components over the complete 15 × 15 × 15 grid.
+This stage produces a spatially structured reconstruction of all three velocity components over the complete grid.
 
 ### Model Summary
 
@@ -266,7 +255,7 @@ The training history is available in:
 
 `results/neural/training_history.json`
 
-The model checkpoint and other generated artifacts are excluded from version control.
+Model checkpoints and other generated artifacts are excluded from version control.
 
 ---
 
@@ -280,7 +269,7 @@ The neural reconstruction was compared against regularized Gappy POD using the s
 
 | Parameter | Value |
 |---|---:|
-| Experimental case | `Case1_Gradient` |
+| Experimental configuration | `Case1_Gradient` |
 | Test snapshots | 3,594 |
 | Number of sensors | 100 |
 | POD modes | 200 |
@@ -346,243 +335,252 @@ Detailed aggregate statistics, including standard deviation, median, and 95th pe
 
 ---
 
-## 8. Multi-Seed Sensor-Placement Evaluation
+## 8. Sensor-Count and Measurement-Noise Evaluation
 
-A single sensor configuration may produce results that depend strongly on where the sensors are located.
+Additional experiments investigate how reconstruction performance changes with the number of available sensors and the presence of measurement noise.
 
-To investigate this, Butterfly evaluates the neural reconstruction model and Gappy POD across multiple sensor-placement seeds and sensor budgets.
+### 8.1 Noise-Free Sensor-Count Evaluation
 
-### Experimental Setup
+The neural reconstruction model and Gappy POD were evaluated across five sensor-placement seeds and five sensor budgets.
 
-Five sensor-placement seeds were evaluated:
+**Experimental configuration:**
 
-`123, 42, 456, 789, 2026`
+| Parameter | Value |
+|---|---:|
+| Sensor-placement seeds | 5 |
+| Sensor budgets | 20, 50, 100, 200, 500 |
+| Test snapshots per configuration | 3,594 |
+| POD modes | 200 |
+| Ridge regularization | 0.01 |
 
-Five sensor budgets were considered:
+Both methods use identical sensor locations within each comparison and are evaluated on the same held-out snapshots.
 
-`20, 50, 100, 200, 500`
+The following table reports mean unobserved-field RMSE and relative neural improvement, averaged across the five sensor-placement seeds.
 
-For each seed and sensor budget:
+| Sensors | Neural Network RMSE | Gappy POD RMSE | Neural improvement |
+|---:|---:|---:|---:|
+| 20 | 0.196582 | 0.201040 | 2.22% |
+| 50 | 0.181502 | 0.194748 | 6.82% |
+| 100 | 0.160782 | 0.184524 | 12.89% |
+| 200 | 0.127417 | 0.155583 | 18.13% |
+| 500 | 0.096148 | 0.107338 | 10.43% |
 
-- Both methods use the same sensor locations.
-- Sensor configurations are evaluated on the same 3,594 held-out test snapshots.
-- Sensor layouts are nested, allowing larger budgets to include additional measurement locations.
-- Reconstruction errors are calculated using the same evaluation pipeline.
+The neural model achieved lower unobserved-field RMSE in all 25 seed-budget comparisons.
 
-This produces **25 seed-budget comparisons**.
+Both reconstruction methods generally improved as the number of sensors increased. The relative advantage of the neural model was largest at 200 sensors and became smaller at 500 sensors as Gappy POD approached its performance.
 
-### Neural Reconstruction Results
+### 8.2 Measurement-Noise Experiment
 
-The table reports the mean overall RMSE and standard deviation across the five placement seeds.
+A separate experiment investigated how measurement noise affects reconstruction performance.
 
-| Sensors | Mean RMSE | Standard Deviation |
-|---:|---:|---:|
-| 20 | 0.196013 | 0.003161 |
-| 50 | 0.180200 | 0.005733 |
-| 100 | 0.158557 | 0.006240 |
-| 200 | 0.124294 | 0.007298 |
-| 500 | 0.092404 | 0.002551 |
+Five relative noise levels were considered:
 
-The results show a consistent reduction in neural reconstruction error as the sensor budget increases.
+**0%, 1%, 3%, 5%, and 10%.**
 
-### Neural Network vs Gappy POD
+Independent component-wise Gaussian noise was applied across the full experimental velocity field. Its standard deviation was defined relative to the training-data velocity standard deviation.
 
-Across the evaluated configurations, the neural model achieved lower overall RMSE than Gappy POD in **all 25 seed-budget comparisons**.
+For each configuration, both methods received the same noisy sensor measurements and used identical sensor locations. The ground-truth velocity field remained clean for evaluation.
 
-| Sensor budget | Neural wins | Total comparisons |
-|---:|---:|---:|
-| 20 | 5 | 5 |
-| 50 | 5 | 5 |
-| 100 | 5 | 5 |
-| 200 | 5 | 5 |
-| 500 | 5 | 5 |
-| **Total** | **25** | **25** |
+| Parameter | Value |
+|---|---:|
+| Sensor-placement seeds | 5 |
+| Sensor budgets | 20, 50, 100, 200, 500 |
+| Relative noise levels | 0%, 1%, 3%, 5%, 10% |
+| Test snapshots per configuration | 3,594 |
+| Total configurations | 125 |
 
-This provides additional evidence that the observed neural reconstruction advantage is not limited to a single sensor arrangement.
+The zero-noise results were validated against the previously established noise-free sensor-count baseline.
 
-However, these experiments investigate placement sensitivity within one experimental case and one held-out temporal test partition. They do not establish generalization to independent experimental cases or robustness under measurement noise.
+### 8.3 Neural Improvement Under Measurement Noise
 
-The reported standard deviations describe variation across the five placement seeds, not uncertainty across independent experimental datasets.
+The following table reports the mean percentage reduction in unobserved-field RMSE achieved by the neural model relative to Gappy POD, averaged across the five sensor-placement seeds.
+
+| Sensors | 0% noise | 1% noise | 3% noise | 5% noise | 10% noise |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 2.22% | 2.22% | 2.16% | 2.06% | 1.56% |
+| 50 | 6.82% | 6.81% | 6.71% | 6.51% | 5.49% |
+| 100 | 12.89% | 12.87% | 12.72% | 12.39% | 10.84% |
+| 200 | 18.13% | 18.11% | 17.91% | 17.53% | 15.62% |
+| 500 | 10.43% | 10.42% | 10.27% | 9.98% | 8.53% |
+
+The neural model retained lower reconstruction error than Gappy POD across all 125 seed-level configurations, including at the highest tested noise level.
+
+Its relative advantage gradually decreased as measurement noise increased, but remained positive throughout the evaluated conditions.
+
+![Sensor-count and measurement-noise robustness heatmap](results/neural/noise_robustness/figures/seed_improvement_heatmap.png)
+
+**Figure:** Neural reconstruction improvement over Gappy POD in unobserved-field RMSE, across five sensor-placement seeds, five sensor budgets, and five measurement-noise levels. Positive values indicate lower RMSE for the neural model.
+
+### 8.4 Interpretation
+
+The experiments provide evidence that:
+
+- Increasing the sensor budget reduces reconstruction error for both approaches.
+- The neural model consistently outperforms Gappy POD across the tested sensor configurations.
+- The relative neural advantage depends on the available sensor budget.
+- The neural model maintains lower absolute reconstruction error under the tested measurement-noise conditions.
+- Its relative advantage decreases gradually as noise increases.
+
+The five seeds represent different sensor-placement configurations. They are not independent experimental datasets or independently trained neural models.
+
+The noise experiment evaluates one independent Gaussian noise model on one experimental configuration and one temporally held-out test partition. It does not establish robustness to every possible measurement-noise distribution or generalization to independent experiments.
+
+### 8.5 Experiment Outputs
+
+The noise-robustness experiment produces:
+
+- `results/neural/noise_robustness/noise_robustness_summary.json`
+- `results/neural/noise_robustness/noise_robustness_summary.csv`
+- `results/neural/noise_robustness/figures/seed_improvement_heatmap.png`
+
+The JSON and CSV files contain the experiment metadata and per-configuration summary statistics. Additional figures and detailed experiment outputs are maintained separately from the main README.
 
 ---
 
 ## 9. Three-Dimensional Reconstruction Visualization
 
-The following comparison visualizes the Ground Truth experimental field, the Gappy POD reconstruction, and the neural reconstruction for the same representative test snapshot.
+Butterfly includes a three-dimensional comparison of the experimental ground-truth velocity field, Gappy POD reconstruction, and neural reconstruction.
 
 ![Ground Truth vs Gappy POD vs Neural Network 3D reconstruction](results/neural/reconstruction_comparison_3d_t021129.png)
 
-### Visualization Details
+**Figure:** Three-dimensional comparison of Ground Truth, Gappy POD, and Neural Network reconstruction for snapshot `t=021129`.
 
-- **Ground Truth:** Original experimental velocity field.
-- **Gappy POD:** Classical reduced-order reconstruction from sparse sensor observations.
-- **Neural Network:** Reconstruction produced by the trained geometry-aware neural model.
-- **Sensor configuration:** Identical 100 spatial sensor locations for both reconstruction methods.
-- **Velocity representation:** Shared velocity color scale across the three panels.
-- **Visualization:** Three-dimensional PyVista and VTK rendering with spatial slices, streamlines, and sensor locations.
+The comparison uses identical sensor locations for both reconstruction methods, with 100 sensors and a shared velocity scale.
 
-The displayed snapshot is `t=021129`.
+The visualization is generated using PyVista and VTK.
 
-It was selected using the median neural unobserved-field RMSE across the test partition, rather than selecting a snapshot solely because it produced an unusually favorable result.
+For this particular snapshot, the unobserved-field RMSE was:
 
-For this representative snapshot:
+| Method | Unobserved-field RMSE |
+|---|---:|
+| Gappy POD | 0.150296 |
+| Neural Network | **0.132741** |
 
-| Metric | Neural Network | Gappy POD |
-|---|---:|---:|
-| Unobserved-field RMSE | **0.132741** | 0.150296 |
-
-The visualization provides a qualitative comparison, while the aggregate test metrics provide the quantitative evaluation across all 3,594 test snapshots.
+This visualization provides a qualitative comparison of the reconstructed spatial structures, while the quantitative experiments in the previous sections evaluate performance across the complete test partition.
 
 ---
 
 ## 10. Butterfly Command-Line Interface
 
-Butterfly includes a modular command-line interface built using **Typer**.
+Butterfly includes a command-line interface built with Typer.
 
-The CLI provides an interface for interacting with the dataset, configuring spatial sensors, managing local users, and working with reconstruction-related functionality.
+The CLI is designed to provide a structured interface for interacting with the dataset, configuring sensors, and managing experiment configurations.
 
-Rather than requiring users to modify Python scripts for every operation, the CLI organizes common project workflows into commands.
+The CLI follows a modular command structure, separating individual workflows into dedicated command modules.
 
-### 10.1 Dataset Inspection
+### 10.1 Dataset Commands
 
-The dataset commands provide information about the experimental data before running reconstruction experiments.
+Dataset commands provide information about the available experimental data.
 
-Implemented functionality includes:
+The inspection workflow includes:
 
-- Inspecting dataset information.
-- Exploring the available experimental data.
-- Viewing snapshot and spatial-grid information.
-- Understanding the structure of the velocity measurements.
-
-The dataset inspection workflow also considers spatial coordinates and dataset attribution information.
+- Dataset identification.
+- Snapshot count.
+- Spatial dimensions.
+- Velocity components.
+- Coordinate and spatial-position information.
+- Dataset attribution and license information.
 
 ### 10.2 Sensor Configuration
 
-Butterfly provides commands for generating and configuring spatial sensor layouts.
+The sensor configuration workflow allows users to define sensor layouts for reconstruction experiments.
 
-Users can work with different sensor counts and spatial configurations, which can subsequently be used in reconstruction experiments.
+Configurations include sensor count, spatial positions, and measurement-related settings.
 
-This functionality supports controlled experiments in which sensor count and placement can be varied.
+The intention is to allow different sensor configurations to be created and compared without modifying the underlying reconstruction implementation.
 
-### 10.3 Local User Management and Authentication
+### 10.3 User and Configuration Management
 
-Butterfly includes a local user identity system so that multiple users can work with the application independently.
+Butterfly includes local user identity and configuration management.
 
-Implemented functionality includes:
+Users can create an identity, log in, and maintain experiment configurations separately.
 
-- Creating local user identities.
-- Logging in and logging out.
-- Managing user-specific experiment configurations.
-- Associating configurations and sessions with their respective users.
+The configuration workflow is designed to support multiple users working with their own sensor and experiment settings on the same local installation.
 
-Authentication and credential-handling functionality is separated into dedicated modules rather than being mixed into the command definitions.
+### 10.4 CLI Design
 
-### 10.4 PostgreSQL Persistence
+The CLI is intended to act as the parent interface for persistent experiment sessions.
 
-Butterfly uses PostgreSQL for persistent application data.
-
-The database is organized to support:
-
-- User records.
-- Experiment configurations.
-- Sensor configuration information.
-- User-associated sessions.
-- Relationships between users and their saved configurations.
-
-Database access is handled through dedicated connection and data-access modules.
-
-Database credentials and local environment configuration are kept outside version control.
-
-### 10.5 Metrics and Export
-
-The CLI also includes functionality for working with reconstruction metrics and exporting reconstruction-related data.
-
-This provides a structured way to access experiment outputs without requiring users to manually navigate every generated file.
-
-### CLI Architecture
-
-The CLI follows a modular structure:
-
-| Component | Responsibility |
-|---|---|
-| `src/commands/` | CLI command definitions |
-| `src/auth/` | Authentication and credential handling |
-| `src/database/` | Database connections and persistence |
-| `src/session_manager.py` | Session-related operations |
-| `src/user_manager.py` | User management |
-| `src/experiment_manager.py` | Experiment configuration management |
-| `src/sensor_config.py` | Sensor configuration functionality |
-
-The CLI is designed to separate user interaction, application logic, authentication, and database operations.
-
-This makes it easier to extend Butterfly with additional scientific workflows while keeping the application organized.
+Users can configure an experiment and subsequently use the selected configuration in the supported reconstruction and visualization workflows.
 
 ---
 
 ## 11. Three-Dimensional Visualization Application
 
-Butterfly includes a Godot-based visualization project under:
+Butterfly includes a visualization workflow for comparing reconstructed velocity fields.
 
-`visualization/butterfly-visualization/`
+The application is designed to display the ground-truth field, Gappy POD reconstruction, and neural reconstruction together.
 
-The visualization application provides a separate environment for displaying volumetric reconstruction data.
+The comparison uses the same sensor configuration and temporal position so that differences between reconstruction methods can be inspected directly.
 
-Its current project components include:
+The visualization workflow is intended to support:
 
-- Experimental data loading.
-- Particle-based visualization.
-- Volume boundary representation.
-- Scene and visualization configuration.
-- Sample reconstruction data.
+- Three-dimensional inspection of velocity fields.
+- Comparison between classical and neural reconstructions.
+- Inspection of spatial reconstruction errors.
+- Experiment configuration and sensor-layout changes.
+- Synchronized comparison of reconstruction methods.
 
-The visualization layer is maintained separately from the Python reconstruction pipeline.
-
-This separation allows scientific computation and visual presentation to evolve independently.
+The visualization is built around the experimental volume rather than treating the reconstruction as an isolated collection of numerical metrics.
 
 ---
 
 ## 12. Evaluation Methodology and Limitations
 
-The evaluation is designed to compare classical and neural reconstruction under aligned test conditions.
+Butterfly uses a consistent evaluation methodology to compare classical and neural reconstruction approaches.
 
-The following controls are used:
+### 12.1 Fair Method Comparison
 
-1. Both methods are evaluated on the same held-out test partition.
-2. Both methods use identical sensor locations within each comparison.
-3. The POD basis is constructed using training data only.
-4. The neural model is trained using the training partition, with validation data used for model selection.
-5. Reconstruction errors are evaluated over the complete field and separately over unobserved locations.
-6. Multiple sensor-placement seeds are used to investigate sensitivity to sensor layout.
-7. The representative visualization snapshot is selected using a defined median-error criterion.
+Within each experiment, both methods are evaluated using:
 
-### Current Scope
+- The same held-out snapshots.
+- Identical sensor locations.
+- The same available sensor measurements.
+- The same ground-truth velocity field.
+- Consistent spatial evaluation locations.
 
-The current results establish a comparison within one experimental configuration, `Case1_Gradient`.
+For the measurement-noise experiment, both methods receive the same noisy sensor observations while the clean field remains the evaluation reference.
 
-They do not yet establish:
+### 12.2 Unobserved-Field Evaluation
 
-- Generalization to independent experimental cases.
-- Generalization to different cylinder-wake conditions.
-- Robustness under measurement noise.
-- Physical consistency or conservation-law satisfaction beyond the reported reconstruction metrics.
-- Generalization across separate experimental measurement campaigns.
+The primary reconstruction comparison focuses on locations that are not directly observed by sensors.
 
-The five-seed evaluation provides evidence about sensor-placement sensitivity, but it does not replace independent-case validation.
+This avoids treating directly supplied measurements as evidence of successful reconstruction.
 
-These limitations define important directions for further investigation.
+### 12.3 Multiple Sensor Placements
+
+The sensor-count and noise experiments use five placement seeds:
+
+`[42, 123, 456, 789, 2026]`
+
+The reported mean and standard deviation across seeds describe variation among the evaluated sensor configurations.
+
+They do not represent variation across independently trained neural models or independent experimental datasets.
+
+### 12.4 Current Limitations
+
+The current experiments have several limitations:
+
+1. **Single experimental configuration:** Evaluation is currently limited to `Case1_Gradient`.
+2. **Temporal holdout:** The test partition is chronologically separated from training and validation data, but comes from the same experimental configuration.
+3. **Sensor placement:** The current multi-seed experiments evaluate selected sensor-placement configurations rather than establishing an optimal placement strategy.
+4. **Measurement noise:** Robustness has been investigated using independent component-wise Gaussian noise at the tested levels. Other noise distributions and spatially correlated measurement errors remain untested.
+5. **Physical consistency:** The current neural objective has not yet incorporated an explicit divergence-free constraint.
+6. **Model generalization:** Performance on independent experimental cases and different flow conditions has not yet been established.
+
+These limitations define the scope of the current results and guide the next stages of investigation.
 
 ---
 
 ## 13. Repository Structure
 
-The repository is organized into scientific computation, CLI application, visualization, experiments, and supporting data.
+The repository is organized into separate areas for the data pipeline, neural reconstruction, classical reconstruction, experiments, visualization, and generated results.
 
 ```text
 Butterfly/
 │
 ├── artifacts/
 │   └── neural/
-│       └── best_model.pt
 │
 ├── dataset/
 │   └── Case1_Gradient/
@@ -590,59 +588,35 @@ Butterfly/
 ├── docs/
 │
 ├── experiments/
-│   ├── pod_experiment.py
-│   └── test.py
+│   ├── analyze_sensor_count.py
+│   ├── plot_sensor_count.py
+│   └── noise_robustness.py
 │
 ├── results/
-│   ├── neural/
-│   │   ├── training_history.json
-│   │   ├── test_evaluation.json
-│   │   └── reconstruction_comparison_3d_t021129.png
-│   │
-│   ├── butterfly_exp_v_field.png
-│   ├── colored_butterfly_exp_v_field.png
-│   ├── gappy_pod_heatmap.png
-│   ├── original_vs_fpod_vs_gpod_20nodes.png
-│   ├── original_vs_fullpod_vs_gappypod.png
-│   └── ...
+│   └── neural/
+│       └── noise_robustness/
+│           ├── noise_robustness_summary.json
+│           ├── noise_robustness_summary.csv
+│           └── figures/
+│               └── seed_improvement_heatmap.png
 │
 ├── src/
-│   ├── auth/
 │   ├── commands/
-│   ├── database/
-│   ├── data_loader.py
-│   ├── metrics.py
-│   ├── nn_dataset.py
-│   ├── nn_model.py
-│   ├── train_nn.py
-│   ├── evaluate_nn.py
-│   ├── visualize_comparison.py
-│   ├── pod.py
-│   ├── sensor_config.py
-│   ├── session_manager.py
-│   ├── user_manager.py
-│   └── experiment_manager.py
-│
-├── visualization/
-│   └── butterfly-visualization/
-│       ├── data_loader.gd
-│       ├── particle_visualizer.gd
-│       ├── volume_boundary.gd
-│       ├── main.tscn
-│       └── project.godot
+│   ├── models/
+│   ├── neural/
+│   ├── pod/
+│   └── ...
 │
 ├── build_pod_basis.py
-├── run_pod_placement.py
-├── run_pod_regularization.py
-├── run_pod_sweep.py
 │
-├── .gitignore
-└── README.md
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
-The structure above highlights the main project components. Additional experiment scripts, result files, and documentation may be present in their respective directories.
+Generated model checkpoints, original dataset files, and large intermediate artifacts are not intended to be committed to the repository.
 
-The original dataset, trained model checkpoint, local database credentials, and large generated per-snapshot evaluation outputs are not distributed through this repository.
+The published noise experiment summary files and heatmap are explicitly included as reproducibility outputs.
 
 ---
 
@@ -655,152 +629,222 @@ git clone https://github.com/Abishe77/Butterfly.git
 cd Butterfly
 ```
 
-### 14.2 Prepare the Dataset
+### 14.2 Create a Virtual Environment
 
-Download the original experimental dataset from its Mendeley Data record:
+Windows PowerShell:
 
-https://doi.org/10.17632/hvrnky8jcy.1
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-Place the extracted `Case1_Gradient` data under the local `dataset/` directory, following the layout expected by `src/data_loader.py`.
+Linux:
 
-The dataset is not included in the Git repository.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-### 14.3 Prepare the Python Environment
+### 14.3 Install Dependencies
 
-Create and activate a Python environment, then install the dependencies required by the source modules.
+```bash
+pip install -r requirements.txt
+```
 
-The project uses:
+### 14.4 Prepare the Dataset
 
-- **PyTorch** for neural model training and inference.
-- **NumPy and SciPy** for scientific data processing and numerical experiments.
-- **Typer** for the command-line interface.
-- **Psycopg** for PostgreSQL connectivity.
-- **PyVista and VTK** for three-dimensional scientific visualization.
+Obtain the original experimental dataset from the source cited in Section 2.
 
-The exact dependency versions should be taken from the project's environment configuration, where available.
+Place the required files in the corresponding dataset directory:
 
-### 14.4 Configure the Database
+```text
+dataset/
+└── Case1_Gradient/
+```
 
-The CLI uses PostgreSQL for persistent user and application data.
+The original dataset is not included in the GitHub repository.
 
-Create a local PostgreSQL database and configure the connection through the project's environment configuration.
-
-Keep database credentials in the local environment file. Do not commit credentials or other secrets to version control.
-
-### 14.5 Explore the CLI
-
-The CLI is organized into modular command groups for dataset inspection, sensor configuration, user management, authentication, metrics, and export operations.
-
-Use the CLI help output to inspect the available commands and their arguments.
-
-### 14.6 Run Neural Training
+### 14.5 Train the Neural Model
 
 ```bash
 python -m src.train_nn
 ```
 
-Training produces the neural checkpoint and training history in the local artifacts and results directories.
-
-### 14.7 Run POD Experiments
-
-The repository includes scripts for POD basis construction and related experiments.
+### 14.6 Build the POD Basis
 
 ```bash
 python build_pod_basis.py
+```
+
+### 14.7 Run POD Experiments
+
+```bash
 python run_pod_sweep.py
+```
+
+```bash
 python run_pod_placement.py
+```
+
+```bash
 python run_pod_regularization.py
 ```
 
-Refer to each script for its configuration and data requirements.
-
-### 14.8 Run Neural Evaluation and Visualization
-
-The repository includes dedicated scripts for held-out test evaluation and three-dimensional comparison.
+### 14.8 Evaluate the Neural Model
 
 ```bash
 python -m src.evaluate_nn
+```
+
+### 14.9 Run the Neural Visualization
+
+```bash
 python -m src.visualize_comparison
 ```
 
-These workflows require the corresponding local dataset and model/POD artifacts to be available.
+### 14.10 Analyze Sensor-Count Results
 
-### 14.9 Open the Visualization Project
+```bash
+python experiments/analyze_sensor_count.py
+```
 
-The Godot project is located at:
+### 14.11 Generate Sensor-Count Plots
 
-`visualization/butterfly-visualization/`
+```bash
+python experiments/plot_sensor_count.py
+```
 
-Open its `project.godot` file using Godot to inspect and run the visualization application.
+### 14.12 Run the Measurement-Noise Experiment
+
+```bash
+python experiments/noise_robustness.py
+```
+
+The measurement-noise experiment evaluates five sensor-placement seeds, five sensor budgets, and five noise levels, producing 125 configurations.
+
+Its summary outputs are written under:
+
+```text
+results/neural/noise_robustness/
+```
+
+**Note:** The commands assume the required dataset, model artifacts, and project dependencies have been prepared. Generated outputs are written to their configured result directories.
 
 ---
 
 ## 15. Research Status
 
+The following table summarizes the current state of the project.
+
 | Component | Status |
 |---|---|
-| Experimental dataset loading | Complete |
-| Chronological data partitioning | Complete |
-| Randomized POD basis construction | Complete |
-| Gappy POD reconstruction baseline | Complete |
-| POD sensor-placement experiments | Complete |
-| POD regularization experiments | Complete |
-| Neural dataset pipeline | Complete |
-| Geometry-aware neural architecture | Complete |
-| Neural model training (50 epochs) | Complete |
-| Held-out neural test evaluation | Complete |
-| Neural vs Gappy POD comparison | Complete |
-| Five-seed sensor-placement evaluation | Complete |
-| Multiple sensor-budget evaluation | Complete |
-| Three-dimensional reconstruction visualization | Complete |
-| Modular CLI architecture | Implemented |
-| Dataset inspection commands | Implemented |
-| Sensor configuration commands | Implemented |
-| Local user authentication | Implemented |
-| PostgreSQL persistence | Implemented |
-| Metrics and export commands | Implemented |
-| Godot visualization project | Implemented |
-| Measurement-noise robustness | Future work |
-| Independent experimental-case evaluation | Future work |
-| Physical consistency analysis | Future work |
+| Experimental dataset integration | Completed |
+| Chronological data partitioning | Completed |
+| POD basis construction | Completed |
+| Gappy POD reconstruction | Completed |
+| POD regularization experiments | Completed |
+| POD sensor-placement validation | Completed |
+| Neural reconstruction architecture | Completed |
+| Neural model training | Completed |
+| Held-out test evaluation | Completed |
+| Multi-seed sensor-count evaluation | Completed |
+| Measurement-noise robustness experiment | Completed |
+| Zero-noise baseline validation | Passed |
+| Three-dimensional reconstruction visualization | Completed |
+| CLI dataset inspection | Implemented |
+| CLI sensor configuration | Implemented |
+| CLI user and configuration management | Implemented |
+
+The current experimental results establish a baseline comparison between neural reconstruction and regularized Gappy POD under different sensor budgets and tested Gaussian measurement-noise levels.
+
+Further work will focus on physical consistency, alternative reconstruction representations, sensor placement, and independent experimental validation.
 
 ---
 
 ## 16. Future Directions
 
-The current implementation establishes a baseline for sparse-sensor reconstruction of experimental three-dimensional flow fields.
+The next research stages will extend the current reconstruction framework while maintaining a controlled comparison against the established baselines.
 
-Further research will investigate:
+### 16.1 Physics-Informed Reconstruction
 
-- **Measurement noise:** How realistic measurement uncertainty affects reconstruction performance.
-- **Independent experimental cases:** Evaluation on additional experimental conditions to investigate generalization beyond the current dataset partition.
-- **Physical consistency:** Further analysis of reconstructed flow structures and physically meaningful flow properties.
-- **Reconstruction reliability:** Investigating failure cases and conditions under which reconstruction quality deteriorates.
-- **Sensor placement:** Exploring whether sensor configurations can be selected more effectively for a fixed measurement budget.
-- **Classical versus learned reconstruction:** More extensive comparisons with reduced-order and other scientific reconstruction methods.
+Investigate the inclusion of a physics-based divergence loss in the neural reconstruction objective.
 
-The long-term objective is to develop and evaluate reliable data-driven methods for recovering experimentally measured physical fields from sparse observations.
+For an incompressible flow, the velocity field should satisfy the continuity constraint:
+
+$$
+\nabla \cdot \mathbf{u}
+=
+\frac{\partial u}{\partial x}
++
+\frac{\partial v}{\partial y}
++
+\frac{\partial w}{\partial z}
+\approx 0
+$$
+
+The objective is to investigate whether explicitly encouraging this physical constraint improves reconstruction quality and physical consistency.
+
+### 16.2 Implicit Neural Representations
+
+Explore Implicit Neural Representations (INRs) as an alternative to the current three-dimensional CNN refinement stage.
+
+Potential approaches include:
+
+- Fourier feature embeddings.
+- Sinusoidal Representation Networks (SIREN).
+- Coordinate-based velocity-field representations.
+
+These approaches will be compared against the existing architecture under equivalent sensor configurations and evaluation conditions.
+
+### 16.3 Sensor-Placement Strategies
+
+Investigate how sensor placement influences reconstruction quality, particularly under low sensor budgets.
+
+Potential comparisons include:
+
+- Random placement.
+- Uniform placement.
+- Fixed spatial layouts.
+- Greedy sensor placement.
+
+The objective is to determine whether sensor-placement strategies provide measurable improvements over the existing configurations before considering more complex adaptive placement approaches.
+
+### 16.4 Independent Experimental Validation
+
+Evaluate reconstruction performance on additional experimental cases and flow conditions.
+
+This is necessary to determine whether the learned reconstruction relationships generalize beyond the current temporal test partition.
+
+### 16.5 Further Measurement-Noise Evaluation
+
+Extend the existing noise experiment to investigate additional measurement-error models, including spatially correlated noise and other perturbation distributions.
+
+The goal is to understand the conditions under which different reconstruction methods remain reliable.
 
 ---
 
 ## 17. Acknowledgements and Licensing
 
-Butterfly uses experimental volumetric PIV data provided by:
+### Experimental Data
 
-Ree, K., Hwang, J. H., & Song, M. (2026). *Volumetric PIV velocity fields for estimating the turbulent kinetic energy dissipation rate in a cylinder wake.* Mendeley Data, Version 1.
+The experimental velocity measurements used in this project are provided by the original dataset authors, K. Ree, J. H. Hwang, and M. Song.
 
-https://doi.org/10.17632/hvrnky8jcy.1
+The complete dataset citation and license information are provided in [Section 2](#2-experimental-dataset).
 
-The dataset is made available under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license.
+### Project Implementation
 
-The original dataset is not redistributed in this repository. Please refer to the original dataset record for access and licensing information.
+Butterfly is an independent research and software implementation.
 
-The project-specific source code and experimental implementations are maintained separately from the original dataset. Refer to the repository's license information, if provided, for the terms governing reuse of the Butterfly code.
+The reconstruction architecture, classical reconstruction pipeline, experiment scripts, CLI, and visualization workflows are developed as part of this project.
+
+The project does not claim ownership of the original experimental measurements and does not imply endorsement by the dataset authors.
+
+### Project License
+
+The licensing of the Butterfly source code is separate from the license governing the original experimental dataset.
+
+Refer to the repository's `LICENSE` file for the applicable software license.
 
 ---
 
-**Project:** Butterfly  
-**Focus:** Scientific Machine Learning, Inverse Problems, Reduced-Order Modeling, Computational Fluid Dynamics  
-**Primary methods:** Proper Orthogonal Decomposition, Gappy POD, Geometry-Aware Transformers, Cross-Attention, 3D CNNs  
-**Application:** Sparse-sensor reconstruction of experimental three-dimensional velocity fields  
-**Repository:** https://github.com/Abishe77/Butterfly
+**Butterfly — Exploring the reconstruction of physical fields from incomplete observations.**
