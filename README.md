@@ -778,16 +778,8 @@ Investigate the inclusion of a physics-based divergence loss in the neural recon
 
 For an incompressible flow, the velocity field should satisfy the continuity constraint:
 
-$$
-\nabla \cdot \mathbf{u}
-=
-\frac{\partial u}{\partial x}
-+
-\frac{\partial v}{\partial y}
-+
-\frac{\partial w}{\partial z}
-\approx 0
-$$
+
+$$\nabla \cdot \mathbf{u}=\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}\approx 0$$
 
 The objective is to investigate whether explicitly encouraging this physical constraint improves reconstruction quality and physical consistency.
 
