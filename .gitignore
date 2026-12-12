@@ -53,3 +53,16 @@ results/neural/per_snapshot_metrics.json
 .butterfly/
 # Generated experiment results
 results/
+
+# Published noise robustness experiment outputs
+!results/
+results/*
+!results/neural/
+results/neural/*
+!results/neural/noise_robustness/
+results/neural/noise_robustness/*
+!results/neural/noise_robustness/noise_robustness_summary.json
+!results/neural/noise_robustness/noise_robustness_summary.csv
+!results/neural/noise_robustness/figures/
+results/neural/noise_robustness/figures/*
+!results/neural/noise_robustness/figures/seed_improvement_heatmap.png
