@@ -1,0 +1,27 @@
+
+# Python version: 3.11
+
+# Scientific computing
+numpy
+scipy
+
+# Deep learning
+torch
+
+# Visualization
+matplotlib
+pyvista
+
+# Command-line interface
+typer
+rich
+
+# Database
+psycopg[binary]
+
+# Authentication and credential management
+argon2-cffi
+keyring
+
+# Configuration
+python-dotenv
