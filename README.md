@@ -647,9 +647,16 @@ source .venv/bin/activate
 
 ### 14.3 Install Dependencies
 
+Upgrade pip and install the project dependencies:
+
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+The requirements file installs a compatible PyTorch build for the current environment. The standard installation does not guarantee CUDA support.
+
+For GPU acceleration, install a CUDA-compatible PyTorch build separately using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/).
 
 ### 14.4 Prepare the Dataset
 
