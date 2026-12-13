@@ -131,7 +131,7 @@ The sparse observations are used to estimate the coefficients of the retained PO
 
 The reconstruction can be expressed as:
 
-$$\hat{\mathbf{u}}=\mathbf{\Phi}\hat{\matbf{a}}$$
+$$\hat{\mathbf{u}}=\mathbf{\Phi}\hat{\mat$
 
 where \(\mathbf{\Phi}\) represents the retained POD basis and \(\hat{\mathbf{a}}\) represents the estimated modal coefficients.
 
